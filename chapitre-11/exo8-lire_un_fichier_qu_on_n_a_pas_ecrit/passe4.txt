@@ -1,0 +1,10 @@
+Fichier lu : NKRenderer/Mesh/NkMeshR32.h (542 lignes, dans Kits/R3D/include du projet MaSalle)
+
+Decision 1 :
+Chaque opération gèle la version et le vecteur de la référence d'orientation de l'os visé au moment de sa création (champs « GELE » de NkR32Operation), et une référence modifiée hors de la méthode versionnée ReorienterOs est refusée au rejeu (commentaire d'avertissement sur NkR32Os::reference). Ce que cette décision évite : le cas 4, le seul que l'en-tête juge dangereux, où l'angle a, mesuré depuis la référence, ne désigne plus les mêmes faces et où le report devient faux sans rien dire. Sans le gel, une opération se poserait sur de mauvaises faces et personne ne serait prévenu. Le coût accepté (ma lecture, l'en-tête ne le chiffre pas) : trois champs de plus dans chaque opération, et une seule voie légitime pour réorienter un os.
+
+Decision 2 :
+Une opération qui ne trouve pas sa cible n'est ni effacée ni bloquante : elle devient une orpheline, gardée et montrée, non appliquée, et le rejeu continue (commentaire de NkR32Rejouer, règle R32.7 ; la mutation 3 de l'en-tête vérifie qu'une orpheline n'arrête pas le rejeu). Ce que cette décision évite : perdre en silence le travail d'un artiste parce qu'un os a disparu, et faire échouer tout le rejeu à cause d'une seule opération. Le coût accepté (ma lecture) : le résultat doit porter un compte rendu par opération (statut, cause, message), et l'interface doit montrer ces orphelines à l'artiste au lieu de les ignorer.
+
+Decision 3 :
+Une fonction séparée, NkR32PointAnalytique, calcule le point et la normale d'une position (os, s, a) sans passer par la résolution du module, et le commentaire dit pourquoi : elle sert aux bancs à juger un report. Ce que cette décision évite : un test qui se valide lui-même. Le commentaire l'écrit : sinon le juge et l'accusé seraient la même fonction, et un bug de résolution passerait inaperçu parce que le test le reproduirait à l'identique. Le coût accepté (ma lecture) : une seconde manière de calculer la même chose à maintenir, qui doit rester indépendante de la résolution qu'elle sert à juger.

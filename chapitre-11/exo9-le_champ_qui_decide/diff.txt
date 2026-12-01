@@ -1,0 +1,11 @@
+--- fabrique.cpp (backend simulateur)
++++ fabrique.cpp (backend casque)
+@@ -275,7 +275,7 @@
+                 (double)kPiece, (double)kPiece, (double)kPlafond);
+ 
+     DescripteurSession desc;
+-    desc.backend = BackendSession::Simulateur;
++    desc.backend = BackendSession::Casque;
+     std::unique_ptr<lancement::ISession> session = fabrique::CreerSession(desc);
+     std::printf("[MaSalle] session : %s, repli : %s\n", session->Etiquette(),
+                 session->Repli() ? "oui" : "non");

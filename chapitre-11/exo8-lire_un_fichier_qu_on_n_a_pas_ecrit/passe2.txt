@@ -1,0 +1,23 @@
+Fichier lu : NKRenderer/Mesh/NkMeshR32.h (542 lignes, dans Kits/R3D/include du projet MaSalle)
+
+Ce que ce fichier expose :
+Aucun corps de fonction n'est dans ce fichier : il ne montre que des types et des déclarations, rangés par couches (C0, C2, C3). Il n'y a pas de couche C1 dans cette interface, l'en-tête la cite seulement comme non faite. Il dépend d'un seul autre fichier du moteur, NkEditMesh.h, d'où viennent le maillage modifiable, le vecteur NkVector et l'enregistreur de commandes qui apparaissent dans les types.
+
+Constantes : longueur maximale d'un nom d'os ou de groupe (32), d'une désignation écrite (128) et d'un message de résultat (256) ; deux codes d'alerte (réorientation versionnée reportée, collision après fusion).
+
+C0, le squelette :
+- NkR32Clef (une clef de profil : section à la position s), NkR32Os (un os nommé), NkR32LigneeType et NkR32Lignee (ce que le squelette est devenu : renommé, coupé, fusionné, réorienté, supprimé).
+- NkR32Document : la liste des os, la lignée et les réglages de la peau, avec sept méthodes : Trouver, AjouterOs, RenommerOs, CouperOs, FusionnerOs, ReorienterOs, SupprimerOs. Les opérations de squelette doivent passer par ces méthodes, car ce sont elles qui écrivent la lignée.
+
+C2, la peau adressée :
+- NkR32Lieu (tube, bout de début, bout de fin), NkR32AdresseFace, NkR32AdresseSommet, NkR32Peau (le maillage de base et l'adresse de chacune de ses faces), NkR32Repere.
+- Six fonctions : NkR32CalculerReperes, NkR32Section, NkR32PointSection, NkR32ConstruirePeau, NkR32PointAnalytique, NkR32Projeter.
+
+C3, la pile d'opérations :
+- NkR32Auteur, NkR32Verbe (extruder, déplacer, échelle, insérer, supprimer), NkR32Operation, NkR32Pile avec sa méthode Ajouter.
+- NkR32PileEcrire et NkR32PileLire : la pile devient du texte, une opération par ligne, et se relit.
+- NkR32Confirmation, NkR32Statut, NkR32Cause, NkR32Resultat : la réponse humaine à un renommage proposé, et le compte rendu d'une opération.
+- NkR32Role, NkR32Origine, NkR32Groupe, NkR32Etat : l'identité des faces et l'état après un rejeu.
+- NkR32Rejouer (le point d'entrée du rejeu), NkR32ConvertirSelection (une sélection à la main devient une adresse), NkR32Designer, NkR32Empreinte (une empreinte de 64 bits du maillage), NkR32StatutNom et NkR32CauseNom (le texte des statuts et des causes).
+
+Une convention traverse toute la frontière, que le code ne dit pas tout seul : toute fonction qui peut échouer renvoie un booléen et remplit un message d'explication (un tampon et sa capacité) ; elle ne lève pas d'exception. Un refus porte donc toujours sa raison, écrite, ce que l'en-tête appelle un « refus nommé ».
