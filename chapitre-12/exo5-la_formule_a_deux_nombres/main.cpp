@@ -46,7 +46,8 @@ int main() {
                 break;
             }
         }
-        std::cout << nom << " " << pixels << " " << temps << " " << (tient ? "TIENT" : "DEPASSE") << " " << meilleure << "\n";
+        std::cout << nom << " " << pixels << " " << temps;
+        std::cout << " " << (tient ? "TIENT" : "DEPASSE") << " " << meilleure << "\n";
     }
     std::cout << "TIENNENT " << tiennent << "\n";
     return 0;
