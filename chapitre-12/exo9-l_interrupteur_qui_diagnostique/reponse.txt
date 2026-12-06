@@ -1,0 +1,8 @@
+Ce qui m'a etonne :
+Dans ma salle, le sol et le plafond sont rayes de fines bandes horizontales regulieres, et les angles entre les murs sont bordes de halos noirs flous, trop larges et trop sombres pour de simples ombres. Aucune ligne de ma geometrie ne les explique : les murs, le sol et le plafond sont des paves unis, sans texture.
+
+Le poste que j'ai coupe :
+J'ai coupe le post-traitement, avec la variable d'environnement MASALLE_POST=0, sans recompiler. J'ai capture la meme vue : meme camera, meme pose, meme image (la trentieme), temps fige a zero. Seul ce poste change entre avec.png et sans.png. Par precaution, j'ai fait la meme chose avec les ombres du soleil (MASALLE_OMBRES=0) dans sans_ombres.png, pour ecarter l'autre suspect.
+
+Ce que la comparaison a montre :
+Sans le post-traitement, les bandes ont disparu et les halos noirs aussi : les murs, le sol et le plafond sont unis. La cause n'etait donc pas dans ma scene, elle etait dans un effet applique apres le rendu. Les ombres ne sont pas en cause : sans les ombres, les bandes et les halos sont toujours la, seule la luminosite change un peu. Une reserve : sans.png est aussi beaucoup plus sombre, donc le post-traitement fait plus que cet effet (il regle sans doute aussi l'exposition). Mon interrupteur coupe tout le poste d'un coup, il ne m'a pas permis de designer lequel des effets precis produit les bandes et les halos. Les halos sombres le long des angles font penser a l'occultation ambiante, mais je ne l'ai pas isolee : c'est une hypothese, pas un resultat. Pour le prouver, il faudrait un interrupteur par effet.

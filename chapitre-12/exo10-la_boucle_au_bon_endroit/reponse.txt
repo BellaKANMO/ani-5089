@@ -1,0 +1,8 @@
+Ce qui etait double :
+La mise a jour de la scene. Dans la version fautive, la boucle des deux yeux est ecrite autour de tout : le pas de temps est applique deux fois par trame. avant.txt le montre : scene vaut 2 sur les vingt trames, et la position avance de 111 millièmes par trame, jusqu'a 2222 a la trame 20. Le rendu des yeux, lui, devait bien etre double.
+
+Ce que la correction a rendu :
+La mise a jour sort de la boucle et ne se fait qu'une fois : scene vaut 1 sur les vingt trames, et la position avance de 55 a 56 millièmes par trame, jusqu'a 1111 a la trame 20. C'est la moitie, donc la vitesse juste (4000 millièmes par seconde pour un pas de 13888 microsecondes). En temps, le gain est quasi nul : la mediane de la periode de trame passe de 16843 a 16701 microsecondes (moins de 1 %), et le temps processeur mediane de 423 a 482, ce qui est sous le bruit de mes mesures. C'est normal ici : ma mise a jour de scene n'est qu'une addition. Le gain n'est pas dans le temps, il est dans la vitesse. La colonne gpu des releves est la periode de trame, car le moteur ne donne pas de temps carte valide sur ma machine.
+
+Comment je l'ai vu sans mesurer :
+Le symptome ne ressemble pas a un probleme de performance : la salle est correcte, l'image est juste, la cadence est la meme, et seul l'objet va deux fois trop vite. Dans la version fautive, le cube rouge parcourt 2,2 metres en vingt trames au lieu de 1,1. C'est cette vitesse qui m'a alerte, avant tout compteur : un objet qui traverse la piece deux fois plus vite que prevu, avec une image par ailleurs parfaite. Le compteur de mises a jour de scene, a 2 au lieu de 1, a ensuite confirme la cause.
