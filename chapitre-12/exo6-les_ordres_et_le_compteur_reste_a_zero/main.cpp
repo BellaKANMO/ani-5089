@@ -30,6 +30,8 @@ int main() {
         }
         std::cout << nom << " " << restants << " " << sans << " " << avec;
         std::cout << " " << (absentes ? "AABB ABSENTES" : "OK") << "\n";
+    }
+    
     std::cout << "ECONOMISES " << economises << "\n";
     std::cout << "SUSPECTES " << suspectes << "\n";
     return 0;
