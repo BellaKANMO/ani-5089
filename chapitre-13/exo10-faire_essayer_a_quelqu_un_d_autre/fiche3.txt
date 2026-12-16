@@ -1,0 +1,8 @@
+Reglages choisis : quatre combinaisons essayees. 
+(1) teleportation, rotation continue, vignettage actif ; 
+(2) teleportation, crans de 45 degres, vignettage inactif ; 
+(3) continu, crans de 30 degres, vignettage inactif ; (4) continu, crans de 45 degres, vignettage actif
+Duree de l'essai : (1) 4 s ; (2) 14 s ; (3) 29 s ; (4) 20 s. Essai sur ecran, sans casque. Personne n'a ete arrete : il s'arretait quand il voulait.
+Note de 1 a 10 : 8
+Le plus desagreable : les deplacements en pas ne sont ponctuelles, pas continus. Signale pour les combinaisons (1) et (2), toutes deux en teleportation.
+A quel moment precis : au moment de faire un pas en teleportation, quand l'image saute d'un coup vers l'avant.
