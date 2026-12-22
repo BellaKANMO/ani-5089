@@ -10,14 +10,21 @@ int main() {
         std::string info, nature, ancrage;
         std::cin >> info >> nature >> ancrage;
         std::string recommande;
-        if (nature == "LIEU") recommande = "MONDE";
-        else if (nature == "EMPORTE") recommande = "CORPS";
-        else if (nature == "CONSULTE") recommande = "MAIN";
-        else if (nature == "ALERTE_BREVE") recommande = "TETE";
-        else recommande = "INCONNU";
+        if (nature == "LIEU") {
+            recommande = "MONDE";
+        } else if (nature == "EMPORTE") {
+            recommande = "CORPS";
+        } else if (nature == "CONSULTE") {
+            recommande = "MAIN";
+        } else if (nature == "ALERTE_BREVE") {
+            recommande = "TETE";
+        } else {
+            recommande = "INCONNU";
+        }
         std::string verdict;
-        if (recommande == "INCONNU") verdict = "INCONNU";
-        else if (ancrage == recommande) {
+        if (recommande == "INCONNU") {
+            verdict = "INCONNU";
+        } else if (ancrage == recommande) {
             verdict = "OK";
             bienPlacees++;
         } else if (ancrage == "TETE") {
