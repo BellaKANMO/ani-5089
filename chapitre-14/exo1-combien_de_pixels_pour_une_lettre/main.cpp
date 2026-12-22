@@ -29,7 +29,8 @@ int main() {
             verdict = "LISIBLE";
             lisibles++;
         }
-        std::cout << nom << " " << angle << " " << pixels << " " << minimale << " " << verdict << "\n";
+        std::cout << nom << " " << angle << " " << pixels << " " << minimale << " ";
+        std::cout << verdict << "\n";
     }
     std::cout << "LISIBLES " << lisibles << "\n";
     std::cout << "ILLISIBLES " << illisibles << "\n";
