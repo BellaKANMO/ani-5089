@@ -14,8 +14,11 @@ int main() {
         long long angle = distance == 0 ? 0 : largeur * 5700 / distance;
         long long minimale = angleMinimal * distance / 5700;
         bool assez = angle >= angleMinimal;
-        if (!assez) petites++;
-        std::cout << nom << " " << angle << " " << minimale << " " << (assez ? "ASSEZ GRANDE" : "TROP PETITE") << "\n";
+        if (!assez) {
+            petites++;
+        }
+        std::cout << nom << " " << angle << " " << minimale << " ";
+        std::cout << (assez ? "ASSEZ GRANDE" : "TROP PETITE") << "\n";
     }
     std::cout << "TROP PETITES " << petites << "\n";
     std::cout << "MINIMUM ANGLE " << angleMinimal << "\n";
