@@ -21,10 +21,14 @@ int main() {
         } else {
             long long sans = minimale * 1000 / distance;
             std::cout << sans;
-            if (sans >= 10000) dangereux++;
+            if (sans >= 10000) {
+                dangereux++;
+            }
         }
         std::cout << " " << (plafonnee ? "PLANCHER" : "OK") << "\n";
-        if (plafonnee) planchers++;
+        if (plafonnee) {
+            planchers++;
+        }
     }
     std::cout << "PLANCHERS " << planchers << "\n";
     std::cout << "DANGEREUX " << dangereux << "\n";
