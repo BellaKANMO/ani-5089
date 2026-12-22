@@ -1,0 +1,8 @@
+Ce qui se passe a 90 et a 270 degres :
+A 90 et a 270 degres, la source se trouve exactement devant ou exactement derriere la tete, jamais sur un cote. Le produit scalaire entre la direction de la source et l'axe droite de l'auditeur vaut zero dans les deux cas, donc les deux oreilles recoivent le meme gain, 707 de chaque cote. Le panoramique ne sait pas distinguer l'avant de l'arriere : les deux lignes sont identiques.
+
+Ce que le passe-bas ajoute au volume :
+Le volume seul baisse l'intensite de tout le spectre de la meme facon. Le passe-bas coupe en plus les aigus, comme le fait un vrai mur : le son devient sourd, etouffe. L'occlusion s'entend donc a la fois comme un son plus faible et comme un son plus mat, ce qui est bien plus convaincant qu'une simple baisse de niveau.
+
+Ce que j'entends si j'oublie l'orientation :
+J'ai retire la ligne qui met a jour l'avant de l'auditeur et j'ai relance le banc. Resultat : les huit lignes de panoramique.txt portent les memes gains, gauche : 0, droite : 1000, du lacet 0 au lacet 315. La source reste collee a l'oreille droite quelle que soit la direction du regard. Aucune erreur n'est signalee, le programme tourne normalement et le son parait seulement bizarre.

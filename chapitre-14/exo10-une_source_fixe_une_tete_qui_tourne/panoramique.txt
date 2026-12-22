@@ -1,0 +1,8 @@
+lacet : 0, gauche : 0, droite : 1000
+lacet : 45, gauche : 228, droite : 974
+lacet : 90, gauche : 707, droite : 707
+lacet : 135, gauche : 974, droite : 228
+lacet : 180, gauche : 1000, droite : 0
+lacet : 225, gauche : 974, droite : 228
+lacet : 270, gauche : 707, droite : 707
+lacet : 315, gauche : 228, droite : 974

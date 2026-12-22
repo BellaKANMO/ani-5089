@@ -1,0 +1,8 @@
+Mon seuil de produit scalaire :
+J'ai choisi 0,7 pour le produit entre la normale de la paume et l'oppose de la direction du regard, soit environ 45 degres d'inclinaison. J'ai provoque la faute en baissant le seuil a 0,1 : avec un poignet incline a 80 degres, c'est-a-dire presque baisse, le menu reste affiche (produit de 0,17). Avec 0,7, il se range des 60 degres (produit de 0,5) et reste visible jusqu'a 45 degres (produit de 0,707). A 90 degres le produit vaut zero et le menu est range avec les deux seuils.
+
+Pourquoi j'emploie la pose de visee :
+La pose de paume suit la main ouverte : sa normale sert a savoir si la paume regarde le visage, mais son avant suit les doigts, pas la direction que la main designe. La pose de visee donne l'origine et la direction du rayon que la main droite pointe vraiment. J'ai fait tirer le rayon depuis cette pose vers le plan du menu, puis j'ai converti le point d'impact dans le repere du menu pour trouver le bouton touche. Avec la paume, le rayon partirait dans la mauvaise direction des qu'on ouvre la main.
+
+Ce que j'ai ajoute pour qu'on ne rate pas les boutons :
+J'ai dessine le rayon, de l'origine de la visee jusqu'au point d'impact, pour qu'on voie toujours ou la main droite pointe. J'ai agrandi chaque bouton d'une marge de 1 centimetre pour la detection : avec un tir a 3 centimetres du centre du bouton du milieu, le bouton est rate sans marge et touche avec la marge. J'ai aussi mis le bouton survole en surbrillance, et le menu ne reagit plus du tout quand il est range : un tir sur un menu range ne change aucun etat.

@@ -1,0 +1,8 @@
+Ma hauteur de lettre :
+Je la calcule dans le code avec la regle de la distance divisee par 57 : a 75 cm, cela donne 13,16 mm, soit un angle de 1 degre. Je garde cette meme hauteur de 13,16 mm pour les trois captures. A 1,50 m la regle en demanderait 26,32 mm et a 3 m, 52,63 mm. Dans mon rendu, la lettre mesure 12,5 pixels de haut a 75 cm, 6,3 pixels a 1,50 m et 3,1 pixels a 3 m.
+
+A quelle distance ca cesse d'etre lisible :
+A 75 cm, le texte est net. A 1,50 m, je le lis encore, mais petit et avec effort : les lettres font 6 pixels de haut. A 3 m, c'est fini : les lettres ne font plus que 3 pixels, et le panneau n'est plus qu'un petit rectangle bleu avec des points blancs, dont je ne distingue aucun mot. La lecture cesse donc entre 1,50 m et 3 m, et je la perds nettement a 3 m.
+
+Ce que j'ai supprime du texte :
+Le panneau tient en 73 caracteres sur les 100 permis. J'ai supprime les phrases de politesse, les consignes de securite et le detail des tarifs, que personne ne lit d'un coup d'oeil sur un panneau. Il reste le nom de la salle, les horaires et deux consignes courtes, sur quatre lignes de 20 caracteres au plus.
