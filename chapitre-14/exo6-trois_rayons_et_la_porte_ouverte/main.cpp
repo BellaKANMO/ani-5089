@@ -16,10 +16,15 @@ int main() {
         long long resultat = volume * (1000 - occlusion) / 1000;
         long long un = centre == 1 ? 1000 : 0;
         const char* verdict = bloques == 0 ? "LIBRE" : (bloques == 3 ? "OCCLUS" : "PARTIEL");
-        if (bloques != 0 && bloques != 3) partiels++;
+        if (bloques != 0 && bloques != 3) {
+            partiels++;
+        }
         long long ecart = un > occlusion ? un - occlusion : occlusion - un;
-        if (ecart > 333) sauts++;
-        std::cout << nom << " " << occlusion << " " << resultat << " " << un << " " << verdict << "\n";
+        if (ecart > 333) {
+            sauts++;
+        }
+        std::cout << nom << " " << occlusion << " " << resultat << " " << un << " ";
+        std::cout << verdict << "\n";
     }
     std::cout << "PARTIELS " << partiels << "\n";
     std::cout << "SAUTS " << sauts << "\n";
