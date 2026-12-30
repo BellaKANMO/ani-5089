@@ -40,12 +40,20 @@ struct Vec3 {
     float x, y, z;
 };
 
-Vec3 operator+(Vec3 a, Vec3 b) { return {a.x + b.x, a.y + b.y, a.z + b.z}; }
-Vec3 operator-(Vec3 a, Vec3 b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
-Vec3 operator*(Vec3 a, float s) { return {a.x * s, a.y * s, a.z * s}; }
-Vec3 croix(Vec3 a, Vec3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }
+Vec3 operator+(Vec3 a, Vec3 b) {
+    return {a.x + b.x, a.y + b.y, a.z + b.z};
+}
+Vec3 operator-(Vec3 a, Vec3 b) {
+    return {a.x - b.x, a.y - b.y, a.z - b.z};
+}
+Vec3 operator*(Vec3 a, float s) {
+    return {a.x * s, a.y * s, a.z * s};
+}
+Vec3 croix(Vec3 a, Vec3 b) {
+    return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
+}
 
-Vec3 tourner(const Pose& p, Vec3 v) {
+Vec3 tourner(const Pose &p, Vec3 v) {
     Vec3 q = {p.qx, p.qy, p.qz};
     Vec3 t = croix(q, v) * 2.0f;
     return v + t * p.qw + croix(q, t);
@@ -91,27 +99,35 @@ struct Participant {
         std::memset(&adresse, 0, sizeof(adresse));
         adresse.sin_family = AF_INET;
         adresse.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-        if (bind(prise, (sockaddr*)&adresse, sizeof(adresse)) != 0) return false;
+        if (bind(prise, (sockaddr *)&adresse, sizeof(adresse)) != 0) {
+            return false;
+        }
         Longueur n = sizeof(adresse);
-        return getsockname(prise, (sockaddr*)&adresse, &n) == 0;
+        return getsockname(prise, (sockaddr *)&adresse, &n) == 0;
     }
 
-    bool envoyer(const Participant& vers) const {
-        return sendto(prise, (const char*)&moi, sizeof(moi), 0, (const sockaddr*)&vers.adresse, sizeof(vers.adresse)) == (int)sizeof(moi);
+    bool envoyer(const Participant &vers) const {
+        return sendto(prise, (const char *)&moi, sizeof(moi), 0, (const sockaddr *)&vers.adresse,
+                      sizeof(vers.adresse)) == (int)sizeof(moi);
     }
 
-    bool appliquer(const Paquet& p, bool filtre) {
-        if (p.type != 1) return false;
-        if (filtre && p.personne == identifiant) return false;
+    bool appliquer(const Paquet &p, bool filtre) {
+        if (p.type != 1) {
+            return false;
+        }
+        if (filtre && p.personne == identifiant) {
+            return false;
+        }
         distants[p.personne] = p;
         return true;
     }
 };
 
-std::vector<Cube> cubesDe(const Paquet& p) {
+std::vector<Cube> cubesDe(const Paquet &p) {
     Couleur c = couleurDe(p.personne);
     Vec3 main = {0.045f, 0.03f, 0.11f};
-    std::vector<Cube> cubes = {{p.tete, {0.14f, 0.09f, 0.12f}, c}, {p.gauche, main, c}, {p.droite, main, c}};
+    std::vector<Cube> cubes = {
+        {p.tete, {0.14f, 0.09f, 0.12f}, c}, {p.gauche, main, c}, {p.droite, main, c}};
     Pose visiere = p.tete, nez = p.tete;
     Vec3 v = Vec3{p.tete.x, p.tete.y, p.tete.z} + tourner(p.tete, {0.0f, 0.025f, 0.125f});
     Vec3 n = Vec3{p.tete.x, p.tete.y, p.tete.z} + tourner(p.tete, {0.0f, -0.03f, 0.15f});
@@ -122,22 +138,29 @@ std::vector<Cube> cubesDe(const Paquet& p) {
     return cubes;
 }
 
-bool toucher(const Cube& c, Vec3 origine, Vec3 rayon, float& distance, float& lumiere) {
+bool toucher(const Cube &c, Vec3 origine, Vec3 rayon, float &distance, float &lumiere) {
     Pose inv = inverse(c.pose);
     Vec3 o = tourner(inv, origine - Vec3{c.pose.x, c.pose.y, c.pose.z});
     Vec3 d = tourner(inv, rayon);
-    const float os[3] = {o.x, o.y, o.z}, ds[3] = {d.x, d.y, d.z}, demis[3] = {c.demi.x, c.demi.y, c.demi.z};
+    const float os[3] = {o.x, o.y, o.z}, ds[3] = {d.x, d.y, d.z},
+                demis[3] = {c.demi.x, c.demi.y, c.demi.z};
     const float teintes[3] = {0.75f, 1.0f, 0.88f};
     float entree = -FLT_MAX, sortie = FLT_MAX;
     int face = 0;
     for (int i = 0; i < 3; i++) {
         float inverseD = 1.0f / (std::fabs(ds[i]) < 1e-6f ? 1e-6f : ds[i]);
         float a = (-demis[i] - os[i]) * inverseD, b = (demis[i] - os[i]) * inverseD;
-        if (a > b) std::swap(a, b);
-        if (a > entree) entree = a, face = i;
+        if (a > b) {
+            std::swap(a, b);
+        }
+        if (a > entree) {
+            entree = a, face = i;
+        }
         sortie = std::min(sortie, b);
     }
-    if (entree > sortie || sortie < 0.01f) return false;
+    if (entree > sortie || sortie < 0.01f) {
+        return false;
+    }
     distance = entree > 0.01f ? entree : sortie;
     lumiere = entree > 0.01f ? teintes[face] : 1.0f;
     return true;
@@ -146,7 +169,8 @@ bool toucher(const Cube& c, Vec3 origine, Vec3 rayon, float& distance, float& lu
 struct Image {
     int l, h;
     std::vector<uint8_t> px;
-    Image(int largeur, int hauteur) : l(largeur), h(hauteur), px(largeur * hauteur * 3, 255) {}
+    Image(int largeur, int hauteur) : l(largeur), h(hauteur), px(largeur * hauteur * 3, 255) {
+    }
 
     void point(int x, int y, Couleur c) {
         int i = (y * l + x) * 3;
@@ -156,20 +180,24 @@ struct Image {
     }
 };
 
-uint32_t crc32(const uint8_t* d, size_t n) {
+uint32_t crc32(const uint8_t *d, size_t n) {
     uint32_t c = 0xFFFFFFFFu;
     for (size_t i = 0; i < n; i++) {
         c ^= d[i];
-        for (int k = 0; k < 8; k++) c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u)));
+        for (int k = 0; k < 8; k++) {
+            c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u)));
+        }
     }
     return c ^ 0xFFFFFFFFu;
 }
 
-void grosBoutiste(std::vector<uint8_t>& v, uint32_t x) {
-    for (int s = 24; s >= 0; s -= 8) v.push_back((uint8_t)(x >> s));
+void grosBoutiste(std::vector<uint8_t> &v, uint32_t x) {
+    for (int s = 24; s >= 0; s -= 8) {
+        v.push_back((uint8_t)(x >> s));
+    }
 }
 
-void bloc(FILE* f, const char* nom, const std::vector<uint8_t>& donnees) {
+void bloc(FILE *f, const char *nom, const std::vector<uint8_t> &donnees) {
     std::vector<uint8_t> t, c(nom, nom + 4);
     grosBoutiste(t, (uint32_t)donnees.size());
     c.insert(c.end(), donnees.begin(), donnees.end());
@@ -178,7 +206,7 @@ void bloc(FILE* f, const char* nom, const std::vector<uint8_t>& donnees) {
     fwrite(c.data(), 1, c.size(), f);
 }
 
-bool ecrirePng(const char* chemin, const Image& im) {
+bool ecrirePng(const char *chemin, const Image &im) {
     std::vector<uint8_t> brut;
     for (int y = 0; y < im.h; y++) {
         brut.push_back(0);
@@ -204,8 +232,10 @@ bool ecrirePng(const char* chemin, const Image& im) {
     grosBoutiste(entete, im.l);
     grosBoutiste(entete, im.h);
     entete.insert(entete.end(), {8, 2, 0, 0, 0});
-    FILE* f = fopen(chemin, "wb");
-    if (!f) return false;
+    FILE *f = fopen(chemin, "wb");
+    if (!f) {
+        return false;
+    }
     const uint8_t signature[8] = {137, 80, 78, 71, 13, 10, 26, 10};
     fwrite(signature, 1, 8, f);
     bloc(f, "IHDR", entete);
@@ -215,25 +245,34 @@ bool ecrirePng(const char* chemin, const Image& im) {
     return true;
 }
 
-void ecrireNombre(Image& im, int nombre) {
-    const int chiffres[10] = {075557, 026227, 071747, 071717, 055711, 074717, 074757, 071111, 075757, 075717};
+void ecrireNombre(Image &im, int nombre) {
+    const int chiffres[10] = {075557, 026227, 071747, 071717, 055711,
+                              074717, 074757, 071111, 075757, 075717};
     std::string texte = std::to_string(nombre);
-    for (size_t k = 0; k < texte.size(); k++)
-        for (int y = 0; y < 30; y++)
-            for (int x = 0; x < 18; x++)
-                if (chiffres[texte[k] - '0'] >> (14 - (y / 6 * 3 + x / 6)) & 1)
+    for (size_t k = 0; k < texte.size(); k++) {
+        for (int y = 0; y < 30; y++) {
+            for (int x = 0; x < 18; x++) {
+                if (chiffres[texte[k] - '0'] >> (14 - (y / 6 * 3 + x / 6)) & 1) {
                     im.point(12 + (int)k * 24 + x, 12 + y, {0, 0, 0});
+                }
+            }
+        }
+    }
 }
 
-Image dessiner(const Participant& p) {
+Image dessiner(const Participant &p) {
     Image im(800, 600);
     std::vector<Cube> cubes;
-    for (const auto& d : p.distants)
-        for (const Cube& c : cubesDe(d.second)) cubes.push_back(c);
+    for (const auto &d : p.distants) {
+        for (const Cube &c : cubesDe(d.second)) {
+            cubes.push_back(c);
+        }
+    }
     Vec3 oeil = {p.moi.tete.x, p.moi.tete.y, p.moi.tete.z};
-    for (int y = 0; y < im.h; y++)
+    for (int y = 0; y < im.h; y++) {
         for (int x = 0; x < im.l; x++) {
-            Vec3 rayon = tourner(p.moi.tete, {-(x + 0.5f - 400) / 400, -(y + 0.5f - 300) / 400, 1.0f});
+            Vec3 rayon =
+                tourner(p.moi.tete, {-(x + 0.5f - 400) / 400, -(y + 0.5f - 300) / 400, 1.0f});
             Couleur couleur = {205, 225, 240};
             float proche = FLT_MAX;
             if (rayon.y < 0) {
@@ -242,37 +281,46 @@ Image dessiner(const Participant& p) {
                 bool pair = ((int)std::floor(sol.x * 2) + (int)std::floor(sol.z * 2)) % 2 == 0;
                 couleur = pair ? Couleur{170, 170, 165} : Couleur{145, 145, 140};
             }
-            for (const Cube& c : cubes) {
+            for (const Cube &c : cubes) {
                 float distance, lumiere;
                 if (toucher(c, oeil, rayon, distance, lumiere) && distance < proche) {
                     proche = distance;
-                    couleur = {(uint8_t)(c.couleur.r * lumiere), (uint8_t)(c.couleur.g * lumiere), (uint8_t)(c.couleur.b * lumiere)};
+                    couleur = {(uint8_t)(c.couleur.r * lumiere), (uint8_t)(c.couleur.g * lumiere),
+                               (uint8_t)(c.couleur.b * lumiere)};
                 }
             }
             im.point(x, y, couleur);
         }
+    }
     return im;
 }
 
-int pixelsDeCouleur(const Image& im, Couleur c) {
+int pixelsDeCouleur(const Image &im, Couleur c) {
     int n = 0;
-    for (size_t i = 0; i < im.px.size(); i += 3)
-        if (im.px[i] == c.r && im.px[i + 1] == c.g && im.px[i + 2] == c.b) n++;
+    for (size_t i = 0; i < im.px.size(); i += 3) {
+        if (im.px[i] == c.r && im.px[i + 1] == c.g && im.px[i + 2] == c.b) {
+            n++;
+        }
+    }
     return n;
 }
 
 int main() {
 #ifdef _WIN32
     WSADATA donnees;
-    if (WSAStartup(MAKEWORD(2, 2), &donnees) != 0) return 1;
+    if (WSAStartup(MAKEWORD(2, 2), &donnees) != 0) {
+        return 1;
+    }
 #endif
     const float pi = 3.14159265f;
     const int instant = 1000;
     Participant machines[2] = {};
     for (int i = 0; i < 2; i++) {
         machines[i].identifiant = i + 1;
-        if (!machines[i].ouvrir()) return 1;
-        Paquet& p = machines[i].moi;
+        if (!machines[i].ouvrir()) {
+            return 1;
+        }
+        Paquet &p = machines[i].moi;
         p.type = 1;
         p.personne = (uint8_t)(i + 1);
         p.instant = instant;
@@ -284,38 +332,52 @@ int main() {
     machines[1].moi.gauche = poser(-0.35f, 1.4f, 1.05f, pi - 0.3f, -1.1f);
     machines[1].moi.droite = poser(0.32f, 1.15f, 0.95f, pi + 0.5f, 0.0f);
 
-    for (const Participant& source : machines)
-        for (const Participant& cible : machines)
-            if (!source.envoyer(cible)) return 1;
+    for (const Participant &source : machines) {
+        for (const Participant &cible : machines) {
+            if (!source.envoyer(cible)) {
+                return 1;
+            }
+        }
+    }
 
     std::vector<Paquet> recus[2];
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < 2; i++) {
         for (int k = 0; k < 2; k++) {
             Paquet p;
-            if (recv(machines[i].prise, (char*)&p, sizeof(p), 0) != (int)sizeof(p)) return 1;
+            if (recv(machines[i].prise, (char *)&p, sizeof(p), 0) != (int)sizeof(p)) {
+                return 1;
+            }
             recus[i].push_back(p);
             machines[i].appliquer(p, true);
         }
+    }
 
-    const char* noms[2] = {"vue-a.png", "vue-b.png"};
+    const char *noms[2] = {"vue-a.png", "vue-b.png"};
     bool ok = true;
     for (int i = 0; i < 2; i++) {
-        Participant& m = machines[i];
+        Participant &m = machines[i];
         Image vue = dessiner(m);
         ecrireNombre(vue, instant);
-        if (!ecrirePng(noms[i], vue)) return 1;
+        if (!ecrirePng(noms[i], vue)) {
+            return 1;
+        }
         bool seulement = m.distants.size() == 1 && m.distants.count(m.identifiant) == 0;
-        printf("machine %d, un seul participant distant : %s\n", m.identifiant, seulement ? "ok" : "ECHEC");
+        printf("machine %d, un seul participant distant : %s\n", m.identifiant,
+               seulement ? "ok" : "ECHEC");
         ok &= seulement;
 
         Participant sansFiltre = m;
-        for (const Paquet& p : recus[i]) sansFiltre.appliquer(p, false);
+        for (const Paquet &p : recus[i]) {
+            sansFiltre.appliquer(p, false);
+        }
         Image bogue = dessiner(sansFiltre);
-        printf("machine %d, sans filtre : %d pixels sur %d a sa propre couleur\n",
-               m.identifiant, pixelsDeCouleur(bogue, couleurDe(m.identifiant)), bogue.l * bogue.h);
+        printf("machine %d, sans filtre : %d pixels sur %d a sa propre couleur\n", m.identifiant,
+               pixelsDeCouleur(bogue, couleurDe(m.identifiant)), bogue.l * bogue.h);
     }
 
-    for (Participant& m : machines) closesocket(m.prise);
+    for (Participant &m : machines) {
+        closesocket(m.prise);
+    }
 #ifdef _WIN32
     WSACleanup();
 #endif
