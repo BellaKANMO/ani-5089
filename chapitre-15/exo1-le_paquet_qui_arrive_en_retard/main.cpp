@@ -17,7 +17,9 @@ int main() {
         } else {
             jetes++;
         }
-        std::cout << i << ' ' << expediteur << ' ' << numero << ' ' << (applique ? "APPLIQUE" : "JETE") << '\n';
+       std::cout << i << ' ' << expediteur << ' ' << numero << ' ';
+       std::cout << (applique ? "APPLIQUE" : "JETE") << '\n';
+
     }
     std::cout << "APPLIQUES " << appliques << '\n' << "JETES " << jetes << '\n';
 }
