@@ -10,15 +10,15 @@ int main() {
     int refus = 0;
     std::string acteur, action, objet;
     for (int i = 1; i <= n && std::cin >> acteur >> action >> objet; i++) {
-        std::string& proprietaire = proprietaires.emplace(objet, hote).first->second;
+        std::string &proprietaire = proprietaires.emplace(objet, hote).first->second;
         std::string verdict;
         if (action == "SAISIR") {
-            if (proprietaire == hote) {
-                proprietaire = acteur;
-                verdict = "ACCORDE";
-            } else if (proprietaire == acteur) {
+            if (proprietaire == acteur) {
                 verdict = "DEJA A VOUS";
                 refus++;
+            } else if (proprietaire == hote) {
+                proprietaire = acteur;
+                verdict = "ACCORDE";
             } else {
                 verdict = "TENU PAR " + proprietaire;
                 refus++;
@@ -33,7 +33,10 @@ int main() {
         std::cout << i << ' ' << acteur << ' ' << action << ' ' << objet << ' ' << verdict << '\n';
     }
     int libres = 0;
-    for (const auto& paire : proprietaires)
-        if (paire.second == hote) libres++;
+    for (const auto &paire : proprietaires) {
+        if (paire.second == hote) {
+            libres++;
+        }
+    }
     std::cout << "REFUS " << refus << '\n' << "LIBRES " << libres << '\n';
 }
