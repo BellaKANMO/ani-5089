@@ -1,0 +1,14 @@
+image : 1, fraction : 278, position : 278
+image : 2, fraction : 556, position : 556
+image : 3, fraction : 833, position : 833
+image : 4, fraction : 111, position : 1111
+image : 5, fraction : 389, position : 1389
+image : 6, fraction : 667, position : 1667
+image : 7, fraction : 944, position : 1944
+image : 8, fraction : 222, position : 2222
+image : 9, fraction : 500, position : 2500
+image : 10, fraction : 778, position : 2778
+image : 11, fraction : 56, position : 3056
+image : 12, fraction : 333, position : 3333
+image : 13, fraction : 611, position : 3611
+image : 14, fraction : 889, position : 3889

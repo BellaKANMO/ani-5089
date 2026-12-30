@@ -1,0 +1,8 @@
+Ce que je vois si je me dessine moi-meme :
+J'ai retire le filtre pour le voir. L'ecran est envahi par ma propre couleur : 325500 pixels sur 480000, soit environ les deux tiers, et le reste est occupe par mon propre repere, une large bande noire avec une tache jaune. Le sol, le ciel et l'autre personne disparaissent, et cela pour les deux machines. Mes yeux sont a l'interieur de mon cube de tete. La cause est dans le reseau : mon paquet me revient et il est traite comme celui d'un autre.
+
+Comment je sais ou l'autre regarde :
+La face avant de son cube de tete porte une bande noire et un petit cube jaune en saillie. Ces reperes suivent l'orientation recue : quand je les vois bien de face, l'autre est tourne vers moi, et quand ils glissent sur un cote, sa tete est tournee de ce cote. Sans eux, l'avant et l'arriere du cube se confondraient.
+
+Pourquoi trois cubes suffisent :
+Le casque et les deux manettes donnent exactement trois poses : une tete et deux mains. Chaque cube montre une position et une orientation reellement mesurees. La tete aplatie dit ou la personne se trouve et ce qu'elle regarde, les mains allongees disent ce qu'elle designe. Un corps entier demanderait de deviner les coudes et les epaules, avec le risque de bras plies de travers.

@@ -1,0 +1,8 @@
+Mon debit a vingt hertz :
+Chaque envoi fait 92 octets reellement transmis, soit 8 octets d'en-tete et trois poses de 28 octets (tete et deux mains). Avec 8 personnes a 20 envois par seconde, le debit est de 8 x 20 x 92 = 14720 octets par seconde. Ce chiffre ne compte pas les 28 octets que le reseau ajoute a chaque paquet : avec eux, on atteint 19200 octets par seconde. La mesure est faite sur une boucle locale, sur une seule machine.
+
+Ce que coute la cadence d'affichage :
+Envoyer les poses a la cadence de l'ecran, 72 fois par seconde, ferait passer le debit pour 8 personnes de 14720 a 52992 octets par seconde, soit 38272 octets de plus et un debit 3,6 fois plus grand. On envoie donc a 20 hertz et l'interpolation calcule les images intermediaires, au prix d'un retard de 50 millisecondes. Sans elle, la main reste immobile trois ou quatre images puis saute d'un metre.
+
+Ce que je fais quand plus rien n'arrive :
+Je prolonge le dernier mouvement connu pendant 100 millisecondes au plus, puis la main reste figee. Dans mon essai, le dernier paquet place la main a 6000 millimetres et elle s'arrete a 8000 millimetres, a 500 millisecondes comme a 10 secondes. En retirant la borne, elle se retrouve a 206000 millimetres apres 10 secondes, soit 200 metres plus loin.

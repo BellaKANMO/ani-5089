@@ -1,0 +1,8 @@
+Mes deux ports :
+Le port de balise est 47777 et le port de jeu est 7777. Chaque machine diffuse une balise par seconde sur le port 47777, et cette balise annonce son port de jeu. La reception se fait sans blocage : la boucle lit tout ce qui attend puis continue, meme quand rien n'arrive. Faute de seconde machine, les essais ont ete faits avec plusieurs programmes sur un seul ordinateur.
+
+Comment je retire un hote parti :
+Je dedoublonne par adresse et port de jeu, et je note l'heure de la derniere balise de chaque hote. Au-dela de 3000 millisecondes sans balise, soit trois balises manquees, l'hote est retire. J'ai arrete un des hotes pendant l'essai : il a disparu apres ce delai. En desactivant le retrait, il est reste dans la liste et son age montait sans fin, jusqu'a 6999 millisecondes a la fin de l'essai.
+
+Quand la saisie manuelle sert :
+Elle sert quand le reseau de la salle ne transmet pas la diffusion. Je tape l'adresse de l'autre machine, je lui envoie directement ma balise en demandant une reponse, et elle apparait dans ma liste seulement si elle repond. Une adresse mal ecrite, comme 300.1.1.1, est refusee et demandee a nouveau.
